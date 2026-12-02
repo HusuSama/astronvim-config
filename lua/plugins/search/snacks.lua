@@ -29,8 +29,12 @@ return {
       opts.mappings = opts.mappings or {}
       opts.mappings.n = opts.mappings.n or {}
       opts.mappings.n["<Leader>ff"] = {
-        function() require("snacks").picker.files { hidden = true, ignored = true } end,
+        function() require("snacks").picker.files { hidden = false, ignored = false } end,
         desc = "Find all files",
+      }
+      opts.mappings.n["<Leader>fF"] = {
+        function() require("snacks").picker.files { hidden = true, ignored = true } end,
+        desc = "Find all files（Include hidden or ignored）",
       }
     end,
   },
