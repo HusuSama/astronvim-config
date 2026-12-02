@@ -10,7 +10,7 @@ return {
         -- neovide 透明度设置
         -- neovide_transparency = 0.9,
         -- 滚动动画时间
-        neovide_scroll_animation_length = 0.3,
+        neovide_scroll_animation_length = 0.1,
         -- neovide_scroll_animation_length = 0,
         neovide_hide_mouse_when_typing = true,
         neovide_input_macos_option_key_is_meta = "both",
