@@ -56,6 +56,25 @@ local function apply_flash_highlights_for_catppuccin()
   if theme:find "catppuccin" then vim.api.nvim_set_hl(0, "FlashLabel", { bg = C.lavender, fg = C.surface0 }) end
 end
 
+-- 非当前窗口的背景比主题背景暗多少（0~1，越大越暗）
+local dim_amount = 0.25
+
+--- 把 0xRRGGBB 整数颜色按比例压暗，返回 "#rrggbb"
+local function darken(color, amount)
+  local r = math.floor(color / 0x10000) % 0x100
+  local g = math.floor(color / 0x100) % 0x100
+  local b = color % 0x100
+  local scale = 1 - amount
+  return string.format("#%02x%02x%02x", math.floor(r * scale), math.floor(g * scale), math.floor(b * scale))
+end
+
+--- 按当前主题的 Normal 背景自动压暗，作为非当前窗口（NormalNC）的背景，只改背景不改文字
+local function apply_dim_inactive()
+  local bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
+  if not bg then return end -- 透明背景的主题没有 bg，跳过
+  vim.api.nvim_set_hl(0, "NormalNC", { bg = darken(bg, dim_amount) })
+end
+
 local function update_neotree_cursor_highlight(focused)
   -- 使用补全菜单的选中背景色来填充 neo-tree 选中，保持一致性
   local menu_sel_hl = get_hl "PmenuSel"
@@ -78,6 +97,7 @@ return {
           callback = function()
             apply_custom_highlights()
             apply_flash_highlights_for_catppuccin()
+            apply_dim_inactive()
           end,
         },
         {
