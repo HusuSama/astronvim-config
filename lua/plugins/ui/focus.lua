@@ -1,6 +1,21 @@
 local ignore_filetypes = { "neo-tree" }
 local ignore_buftypes = { "nofile", "prompt", "popup" }
 
+--- 判断是否在进行diff操作，如果是diff操作不启用focus
+local function in_diff_tab()
+  -- 处理 diffview 插件
+  local diffview = package.loaded["diffview.lib"]
+  if diffview and diffview.get_current_view then
+    if diffview.get_current_view() ~= nil then return true end
+  end
+
+  -- 处理 codediff 插件
+  local codediff = package.loaded["codediff"]
+  if codediff and codediff.get_session then
+    if codediff.get_session() ~= nil then return true end
+  end
+end
+
 local augroup = vim.api.nvim_create_augroup("FocusDiable", { clear = true })
 
 vim.api.nvim_create_autocmd("WinEnter", {
@@ -75,13 +90,17 @@ return {
     -- focus 的自动命令通过 require("focus").resize() 调用，包一层即可覆盖所有场景
     local resize = focus.resize
     focus.resize = function(...)
+      -- 如果是在 diff 操作，直接跳过配置
+      if in_diff_tab() then return end
       local size = focus_size()
       focus.config.autoresize.width = size.width
       focus.config.autoresize.height = size.height
       return resize(...)
     end
 
-    local function refresh() vim.schedule(function() focus.resize() end) end
+    local function refresh()
+      vim.schedule(function() focus.resize() end)
+    end
 
     -- 窗口尺寸变化、侧边栏打开/关闭时重新调整
     vim.api.nvim_create_autocmd("VimResized", {

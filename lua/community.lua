@@ -42,6 +42,8 @@ return {
   { import = "astrocommunity.colorscheme.rose-pine" },
 
   -- git
+  -- { import = "astrocommunity.git.diffview-nvim" },
+  { import = "astrocommunity.git.codediff-nvim" },
   { import = "astrocommunity.git.blame-nvim", enabled = has_git },
 
   -- lsp
@@ -97,7 +99,6 @@ return {
   { import = "astrocommunity.code-runner.overseer-nvim" },
 
   -- others
-  { import = "astrocommunity.git.diffview-nvim" },
   { import = "astrocommunity.utility.noice-nvim" },
   { import = "astrocommunity.file-explorer.yazi-nvim" },
   { import = "astrocommunity.file-explorer.oil-nvim" },
